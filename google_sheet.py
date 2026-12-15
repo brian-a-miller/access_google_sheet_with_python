@@ -68,7 +68,7 @@ class GoogleSheet:
 
 
 
-    def get_values(self, sheet_range: str) -> list[dict]:
+    def get_values(self, sheet_range: str) -> list[list[str]]:
 
         if self.all_values_in_range is None or sheet_range != self.sheet_range:
             self.sheet_range = sheet_range
