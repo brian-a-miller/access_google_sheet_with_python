@@ -51,6 +51,8 @@ class GoogleSheet:
 
 
     # suggested by Claude Code:
+
+
     def get_records(self, sheet_range: str) -> list[dict]:
         """Treat the first row of the range as headers; return each later row as a dict."""
         rows = self.get_values(sheet_range)
@@ -65,15 +67,16 @@ class GoogleSheet:
         return records
 
 
-#    def get_values(self, sheet_range: str) -> list[dict]:
-#
-#        if self.all_values_in_range is None or sheet_range != self.sheet_range:
-#            self.sheet_range = sheet_range
-#            result = (
-#                self.sheet.values()
-#                .get(spreadsheetId=self.sheet_id, range=self.sheet_range)
-#                .execute()
-#            )
-#            self.all_values_in_range = result.get("values", [])
-#
-#        return self.all_values_in_range
+
+    def get_values(self, sheet_range: str) -> list[dict]:
+
+        if self.all_values_in_range is None or sheet_range != self.sheet_range:
+            self.sheet_range = sheet_range
+            result = (
+                self.sheet.values()
+                .get(spreadsheetId=self.sheet_id, range=self.sheet_range)
+                .execute()
+            )
+            self.all_values_in_range = result.get("values", [])
+
+        return self.all_values_in_range
