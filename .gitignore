@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Files containing credentials, tokens, passwords, etc.
+# for an individual user which should not be shared publicly on GitHub
+credentials.json
+token.json
