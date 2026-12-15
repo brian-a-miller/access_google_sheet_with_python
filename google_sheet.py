@@ -67,6 +67,17 @@ class GoogleSheet:
         return records
 
 
+    # code recommended by Claude Code AI:
+    def get_headers(self, sheet_name: str) -> list[str]:
+        """Return the values in row 1 of `sheet_name` (the column headers)."""
+        result = (
+            self.sheet.values()
+            .get(spreadsheetId=self.sheet_id, range=f"'{sheet_name}'!1:1")
+            .execute()
+        )
+        rows = result.get("values", [])
+        return [h.strip() for h in rows[0]] if rows else []
+
 
     def get_values(self, sheet_range: str) -> list[list[str]]:
 
