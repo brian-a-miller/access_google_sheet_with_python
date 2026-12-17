@@ -1,11 +1,31 @@
+import sys
+import tomllib
+from pathlib import Path
+
 from google_sheet import GoogleSheet
 from google_sheet_search import find_matching_rows
 
-MY_CDS_SHEET_ID = "15LHBxW5-Ld_Dz6xSQbZQ--36qDiUpQEB0GfPuXgto8w"
-MY_CDS_MAIN_SHEET_NAME = "Brian Miller CD Collection"
-MY_CDS_CELL_RANGE = f"'{MY_CDS_MAIN_SHEET_NAME}'!A1:AB11207"
+
+CONFIG_PATH = Path(__file__).with_name("config.toml")
 
 PLACEHOLDERS = [ "TO BE FILLED IN", "    -  -", "0000-00-00", "  :" ]
+
+
+# This method suggested by Claude Code
+def load_config(path: Path = CONFIG_PATH) -> dict:
+    try:
+        with path.open("rb") as f:        # tomllib requires binary mode
+            return tomllib.load(f)["cd_collection"]
+    except FileNotFoundError:
+        sys.exit(f"Config file not found {path}\n"
+                 f"Copy config.example.toml to config.toml and fill it in.")
+
+
+# These lines copied from Claude Code suggestion
+config = load_config()
+MY_CDS_SHEET_ID = config["sheet_id"]
+MY_CDS_MAIN_SHEET_NAME = config["main_sheet_name"]
+MY_CDS_CELL_RANGE = f"'{MY_CDS_MAIN_SHEET_NAME}'!{config['cell_range']}"
 
 
 class CompactDiscCollection:
@@ -26,6 +46,7 @@ class CompactDiscCollection:
 
         # all_rows = my_cd_collection_spreadsheet.get_values(MY_CDS_CELL_RANGE)
         self.all_rows = self.my_cd_collection_spreadsheet.get_records(MY_CDS_CELL_RANGE)
+        # self.all_rows = self.my_cd_collection_spreadsheet.get_records()
 
         print(f"all_rows is of type {type(self.all_rows)}")
 
