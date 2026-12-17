@@ -1,0 +1,5 @@
+# Copy to config.toml and fill in your values
+[cd_collection]
+sheet_id = "YOUR_GOOGLE_SHEET_ID"
+main_sheet_name = "Your Sheet Tab Name"
+# cell_range = "A1:Z1000"
