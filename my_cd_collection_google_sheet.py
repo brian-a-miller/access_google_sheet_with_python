@@ -25,7 +25,11 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
 config = load_config()
 MY_CDS_SHEET_ID = config["sheet_id"]
 MY_CDS_MAIN_SHEET_NAME = config["main_sheet_name"]
-MY_CDS_CELL_RANGE = f"'{MY_CDS_MAIN_SHEET_NAME}'!{config['cell_range']}"
+# MY_CDS_CELL_RANGE = f"'{MY_CDS_MAIN_SHEET_NAME}'!{config['cell_range']}"
+
+
+def print_cd_info(cd_row: dict):
+    print(f"{cd_row['id']} (purchased: {cd_row['purchase_date']}): {cd_row['artist_display_name']}: {cd_row['title']} (released: {cd_row['orig_album_release_date']})")
 
 
 class CompactDiscCollection:
@@ -36,6 +40,7 @@ class CompactDiscCollection:
         self.column_names = []
 
 
+    # TODO: add comments
     def read_all_cds_from_google_sheets(self):
         self.my_cd_collection_spreadsheet = GoogleSheet(MY_CDS_SHEET_ID)
         self.my_cd_collection_spreadsheet.connect_for_reading()
@@ -45,27 +50,34 @@ class CompactDiscCollection:
         print(f"column names: {self.column_names}")
 
         # all_rows = my_cd_collection_spreadsheet.get_values(MY_CDS_CELL_RANGE)
-        self.all_rows = self.my_cd_collection_spreadsheet.get_records(MY_CDS_CELL_RANGE)
+        # self.all_rows = self.my_cd_collection_spreadsheet.get_records(MY_CDS_CELL_RANGE)
         # self.all_rows = self.my_cd_collection_spreadsheet.get_records()
+        self.all_rows = self.my_cd_collection_spreadsheet.get_records(f"'{MY_CDS_MAIN_SHEET_NAME}'")
 
         print(f"all_rows is of type {type(self.all_rows)}")
 
         print(f"count of all_rows list: {len(self.all_rows)}")
 
 
-    def print_cd_info(self, cd_row: dict):
-        print(f"{cd_row['id']}: {cd_row['artist_display_name']}: {cd_row['title']} (released: {cd_row['orig_album_release_date']})")
-
-
+    # TODO: add comments
     def print_cds_by_artist(self, artist: str):
-        matching_rows = find_matching_rows(self.all_rows, "artist_display_name",
-                                       artist, sort_by="orig_album_release_date")
+
+        desired_sort_order = None
+        while desired_sort_order not in self.column_names:
+            print(self.column_names)
+            desired_sort_order = input("Which column do you want to sort results by? ")
+
+        matching_rows = find_matching_rows(self.all_rows,
+                                           "artist_display_name",
+                                           artist,
+                                           # sort_by="orig_album_release_date")
+                                           sort_by=desired_sort_order)
         print(f"count of matching_rows list: {len(matching_rows)}")
 
         for row in matching_rows:
             # print(f"row is of type {type(row)}")
             # print(row)
-            self.print_cd_info(row)
+            print_cd_info(row)
 
 
 def main():
@@ -78,14 +90,25 @@ def main():
         print("Options:")
         print()
         print("1. Show all CDs by one artist")
+        print("2. ")
+        print("3. ")
+        print("4. ")
+        print("5. ")
+        print("6. ")
+        print("7. ")
+        print("8. ")
+        print("9. ")
+        print("10. ")
         print("Q. Quit")
         print()
         mode = input("Choose: ")
         if mode == "Q":
             break
-        if mode == "1":
+        elif mode == "1":
             artist_display_name = input("Enter artist display name: ")
             my_cd_collection.print_cds_by_artist(artist_display_name)
+        else:
+            print("Sorry, that option has not been implemented yet.")
 
 
 if __name__ == "__main__":

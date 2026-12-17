@@ -2,4 +2,4 @@
 [cd_collection]
 sheet_id = "YOUR_GOOGLE_SHEET_ID"
 main_sheet_name = "Your Sheet Tab Name"
-cell_range = "A1:Z1000"
+# cell_range = "A1:Z1000"

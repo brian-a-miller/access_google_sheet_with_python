@@ -53,6 +53,7 @@ class GoogleSheet:
     # suggested by Claude Code:
 
 
+#     def get_records(self, sheet_range: str = None) -> list[dict]:
     def get_records(self, sheet_range: str) -> list[dict]:
         """Treat the first row of the range as headers; return each later row as a dict."""
         rows = self.get_values(sheet_range)
@@ -79,6 +80,7 @@ class GoogleSheet:
         return [h.strip() for h in rows[0]] if rows else []
 
 
+    # def get_values(self, sheet_range: str | None) -> list[list[str]]:
     def get_values(self, sheet_range: str) -> list[list[str]]:
 
         if self.all_values_in_range is None or sheet_range != self.sheet_range:
